@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Dashboard</title>
+    <link rel="stylesheet" href="work.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">Dashboard</span>
+            </div>
+            <button class="sidebar-toggle-close" aria-label="Close sidebar">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="users">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Users</span>
+            </a>
+            <a href="#" class="nav-item" data-page="orders">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Orders</span>
+            </a>
+            <a href="#" class="nav-item" data-page="products">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-text">Products</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Sidebar Overlay (for mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search...">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="notification-btn">
+                    <span class="notification-icon">🔔</span>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+                <div class="user-profile">
+                    <div class="avatar">JD</div>
+                    <span class="user-name">John Doe</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">💰</span>
+                        <span class="kpi-title">Revenue</span>
+                    </div>
+                    <div class="kpi-value" data-kpi="revenue">$45,321</div>
+                    <div class="kpi-change positive">+12.5% from last month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">📦</span>
+                        <span class="kpi-title">Orders</span>
+                    </div>
+                    <div class="kpi-value" data-kpi="orders">1,234</div>
+                    <div class="kpi-change positive">+8.2% from last month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">👥</span>
+                        <span class="kpi-title">Users</span>
+                    </div>
+                    <div class="kpi-value" data-kpi="users">5,678</div>
+                    <div class="kpi-change negative">-2.1% from last month</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-icon">📈</span>
+                        <span class="kpi-title">Conversion</span>
+                    </div>
+                    <div class="kpi-value" data-kpi="conversion">3.24%</div>
+                    <div class="kpi-change positive">+0.5% from last month</div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="chart-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Sales Overview</h2>
+                        <button class="refresh-btn" id="refreshBtn">🔄 Refresh</button>
+                    </div>
+                    <div class="chart">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table and Activity Sections -->
+            <div class="content-grid">
+                <!-- Recent Transactions Table -->
+                <section class="table-section">
+                    <h2>Recent Transactions</h2>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-column="id">ID</th>
+                                    <th class="sortable" data-column="product">Product</th>
+                                    <th class="sortable" data-column="user">User</th>
+                                    <th class="sortable" data-column="amount">Amount</th>
+                                    <th class="sortable" data-column="date">Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#TRX001</td>
+                                    <td>Wireless Headphones</td>
+                                    <td>Alice Johnson</td>
+                                    <td>$299.99</td>
+                                    <td>2024-02-10</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX002</td>
+                                    <td>USB-C Cable</td>
+                                    <td>Bob Smith</td>
+                                    <td>$19.99</td>
+                                    <td>2024-02-09</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX003</td>
+                                    <td>Mechanical Keyboard</td>
+                                    <td>Carol Williams</td>
+                                    <td>$149.99</td>
+                                    <td>2024-02-08</td>
+                                    <td><span class="status pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX004</td>
+                                    <td>LED Monitor</td>
+                                    <td>David Brown</td>
+                                    <td>$649.99</td>
+                                    <td>2024-02-07</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX005</td>
+                                    <td>Webcam Pro</td>
+                                    <td>Emma Davis</td>
+                                    <td>$179.99</td>
+                                    <td>2024-02-06</td>
+                                    <td><span class="status processing">Processing</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX006</td>
+                                    <td>Mouse Pad</td>
+                                    <td>Frank Martin</td>
+                                    <td>$29.99</td>
+                                    <td>2024-02-05</td>
+                                    <td><span class="status completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Activity List -->
+                <section class="activity-section">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-avatar">👤</div>
+                            <div class="activity-content">
+                                <p class="activity-text"><strong>Alice Johnson</strong> purchased Wireless Headphones</p>
+                                <span class="activity-time">5 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">👤</div>
+                            <div class="activity-content">
+                                <p class="activity-text"><strong>Bob Smith</strong> purchased USB-C Cable</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">📦</div>
+                            <div class="activity-content">
+                                <p class="activity-text">New product <strong>Gaming Mouse</strong> added to inventory</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">👥</div>
+                            <div class="activity-content">
+                                <p class="activity-text"><strong>10 new users</strong> registered this week</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-avatar">📈</div>
+                            <div class="activity-content">
+                                <p class="activity-text">Monthly report generated and sent to stakeholders</p>
+                                <span class="activity-time">3 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="work.js"></script>
+</body>
+</html>
